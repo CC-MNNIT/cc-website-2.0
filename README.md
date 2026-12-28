@@ -31,14 +31,13 @@ npm run dev        # http://localhost:3000
 ## CI/CD
 
 - **CI** (`.github/workflows/ci.yml`): every pull request and every push to `main` runs lint, typecheck and build.
-- **Deploys** run on Cloudflare Workers Builds, connected to this repo. Merges to `main` deploy to production; every other
-  branch gets its own preview URL, posted on the pull request.
-
-One-time setup in the Cloudflare dashboard (Workers & Pages → Create → Import a repository):
-
-1. Pick `CC-MNNIT/cc-website-2.0`. Project name `cc-website` (must match `name` in `wrangler.jsonc`).
-2. Build command `npm run build`, deploy command `npx wrangler deploy`, production branch `main`.
-3. Turn on builds for non-production branches (preview command `npx wrangler preview`).
+- **Deploys** (`.github/workflows/deploy.yml`): a merge to `main` deploys to production
+  (`cc-website.<account>.workers.dev` until cc-club.in moves). Every pull request from a branch in this repo gets a preview at
+  `pr-<number>-cc-website.<account>.workers.dev`, linked in a comment. Pull requests from forks get no preview (GitHub gives
+  them no secrets).
+- Deploys use the repo secret `CLOUDFLARE_API_TOKEN`: a Cloudflare API token from the "Edit Cloudflare Workers" template,
+  limited to the club's account. If deploys fail with an auth error, the token has expired or was revoked: make a new one and
+  run `gh secret set CLOUDFLARE_API_TOKEN -R CC-MNNIT/cc-website-2.0`.
 
 Recommended on GitHub (Settings → Rules): protect `main` so changes go through a pull request and the `check` job must pass.
 
