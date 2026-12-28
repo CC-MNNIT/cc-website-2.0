@@ -1,9 +1,59 @@
 # cc-website-2.0
 
-The next website of the Computer Coding Club, MNNIT Allahabad. The site itself has not been built yet: how it is built and how content is
-managed is still to be decided.
+The next website of the Computer Coding Club, MNNIT Allahabad. The project is set up (Next.js, Tailwind, oxlint, CI, Cloudflare);
+the design and pages are still to be built. Rules for contributors and AI agents: `AGENTS.md`.
 
-For now this repo holds the **content of the current site** (cc-club.in, repo `CC-MNNIT/cc-website`), copied as it is from commit
+## Setup
+
+Needs Node.js 22 or later.
+
+```sh
+npm ci
+npm run dev        # http://localhost:3000
+```
+
+| Script | What it does |
+|---|---|
+| `npm run dev` | Local dev server with hot reload |
+| `npm run build` | Builds the static site into `out/` |
+| `npm run preview` | Builds, then serves `out/` the way Cloudflare will (`wrangler dev`) |
+| `npm run lint` | oxlint; warnings count as errors |
+| `npm run typecheck` | TypeScript, including Next.js route types |
+| `npm run check` | lint + typecheck + build: run before opening a PR |
+
+## Stack
+
+- **Next.js 16** (App Router) with `output: "export"`: `next build` writes plain HTML, CSS and JS to `out/`. There is no server.
+- **Tailwind CSS v4**, imported in `app/globals.css`.
+- **oxlint** instead of ESLint (`.oxlintrc.json`).
+- **Cloudflare Workers static assets** hosts `out/` (`wrangler.jsonc`). Free, no Worker script.
+
+## CI/CD
+
+- **CI** (`.github/workflows/ci.yml`): every pull request and every push to `main` runs lint, typecheck and build.
+- **Deploys** run on Cloudflare Workers Builds, connected to this repo. Merges to `main` deploy to production; every other
+  branch gets its own preview URL, posted on the pull request.
+
+One-time setup in the Cloudflare dashboard (Workers & Pages → Create → Import a repository):
+
+1. Pick `CC-MNNIT/cc-website-2.0`. Project name `cc-website` (must match `name` in `wrangler.jsonc`).
+2. Build command `npm run build`, deploy command `npx wrangler deploy`, production branch `main`.
+3. Turn on builds for non-production branches (preview command `npx wrangler preview`).
+
+Recommended on GitHub (Settings → Rules): protect `main` so changes go through a pull request and the `check` job must pass.
+
+### Moving cc-club.in
+
+DNS for cc-club.in is at BigRock and points at GitHub Pages. When this site is ready to replace the old one:
+
+1. Add cc-club.in to Cloudflare and copy **every** DNS record first, including `woc.cc-club.in` (Winter of Code on Azure)
+   and any mail records.
+2. Change the nameservers at BigRock to the ones Cloudflare gives.
+3. In the Worker's settings, add the custom domains `cc-club.in` and `www.cc-club.in`.
+
+## Content
+
+This repo holds the **content of the current site** (cc-club.in, repo `CC-MNNIT/cc-website`), copied as it is from commit
 `9ed9ee7` (28 Dec 2026). Nothing else was taken from the old site: no templates, styles, scripts or settings.
 
 ## What is here
