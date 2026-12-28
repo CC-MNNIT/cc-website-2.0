@@ -1,0 +1,12 @@
+// Cloudflare Workers: serves the static site that `npm run build` writes to out/. There is no Worker script.
+// Deploys run on Cloudflare (Workers Builds, connected to this GitHub repo): see README.md.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "cc-website",
+  "compatibility_date": "2026-12-28",
+  "assets": {
+    "directory": "./out",
+    "not_found_handling": "404-page", // unknown URLs get out/404.html with a 404 status
+    "html_handling": "auto-trailing-slash" // /blog/ serves out/blog/index.html
+  }
+}
