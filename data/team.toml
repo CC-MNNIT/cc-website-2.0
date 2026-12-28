@@ -1,0 +1,190 @@
+# Team Data File
+
+# Group 1: Faculty (Single Entry)
+[faculty]
+name = "Dr. Vibhav Prakash Singh"
+title = "Faculty Coordinator"
+image = "teams/dke.webp"
+email = "vibhav@mnnit.ac.in"
+profile_url = "https://www.mnnit.ac.in/profile/previewr.php?id=1785"
+
+# Group 2: CCRs (Computer Coding Club Representatives)
+[[ccrs]]
+name = "Ayushman Tiwari"
+role = "CCR"
+image = "teams/ayushman_tiwari.webp"
+linkedin = "https://www.linkedin.com/in/ayushman-tiwari-a7807b243/"
+github = "https://github.com/Ayushman444"
+instagram = "https://instagram.com/ayush__mn"
+
+[[ccrs]]
+name = "Aviral Mishra"
+role = "CCR"
+image = "teams/aviral_mishra.webp"
+linkedin = "https://linkedin.com/in/aviral-mishra-india"
+github = "https://github.com/aviral-mishra-1008"
+instagram = "https://instagram.com/avi.m_pyg"
+
+[[ccrs]]
+name = "Uday Nauhbar"
+role = "CCR"
+image = "teams/uday_nauhbar.webp"
+linkedin = "https://www.linkedin.com/in/uday-nauhbar-0b2b7124b/"
+github = "https://github.com/Uday061"
+instagram = "https://www.instagram.com/uday.661/"
+
+[[ccrs]]
+name = "Aryan Mishra"
+role = "CCR"
+image = "teams/aryan_mishra.webp"
+linkedin = "https://www.linkedin.com/in/aryan-lem"
+github = "https://github.com/aryan-lem"
+instagram = "https://www.instagram.com/lemnis_kate1.23"
+
+[[ccrs]]
+name = "Sumit Verma"
+role = "CCR"
+image = "teams/sumit_verma.webp"
+linkedin = "https://www.linkedin.com/in/sumit-verma-smt"
+github = "https://github.com/smt96700"
+instagram = "https://www.instagram.com/sumit96_verma"
+
+[[ccrs]]
+name = "Nihal Yadav"
+role = "CCR"
+image = "teams/nihal_yadav.webp"
+linkedin = "https://www.linkedin.com/in/nihal2908"
+github = "https://github.com/nihal2908"
+instagram = "https://www.instagram.com/nihal.yadav.000"
+
+[[ccrs]]
+name = "Sushmit Patel"
+role = "CCR"
+image = "teams/sushmit_patel.webp"
+linkedin = "https://www.linkedin.com/in/sushmit-patel-181063258/"
+github = "https://github.com/Sushmitpatel"
+instagram = "https://www.instagram.com/sushmit3460"
+
+[[ccrs]]
+name = "Aditya Raj"
+role = "CCR"
+image = "teams/aditya_raj.webp"
+linkedin = "https://in.linkedin.com/in/aditya-raj-07a295256"
+github = "https://github.com/adityatny"
+instagram = "https://instagram.com/adityaraj.0177"
+
+[[ccrs]]
+name = "Lokesh Wagh"
+role = "CCR"
+image = "teams/lokesh_wagh.webp"
+linkedin = "https://www.linkedin.com/in/lokesh-wagh12"
+github = "https://github.com/lokesh-wagh"
+instagram = "https://www.instagram.com/_lokesh_wagh"
+
+[[ccrs]]
+name = "Mrinal Varshney"
+role = "CCR"
+image = "teams/mrinal_varshney.webp"
+linkedin = "https://www.linkedin.com/in/mrinal-varshney-971a27250/"
+github = "https://github.com/MrinalVarshney"
+instagram = "https://instagram.com/mrinal_varshney"
+
+[[ccrs]]
+name = "Sahaj Srivastava"
+role = "CCR"
+image = "teams/sahaj_srivastava.webp"
+linkedin = "https://www.linkedin.com/in/sahaj96/"
+github = "https://github.com/sahaj-96"
+instagram = "https://www.instagram.com/_sahaj96/"
+
+[[ccrs]]
+name = "Tanishka Thakur"
+role = "CCR"
+image = "teams/tanishka_thakur.webp"
+linkedin = "https://www.linkedin.com/in/tanishka-thakur-915893250"
+github = "https://www.github.com/tan-inv"
+instagram = "https://www.instagram.com/tanishka_0304"
+
+[[ccrs]]
+name = "Rajnandini Patel"
+role = "CCR"
+image = "teams/rajnandini_patel.webp"
+linkedin = "https://www.linkedin.com/in/rajnandinipatel31/"
+github = "https://github.com/Rajnandinii"
+instagram = "https://instagram.com/_nandini.patel81"
+
+[[ccrs]]
+name = "Gantavya Rohatgi"
+role = "CCR"
+image = "teams/gantavya_rohatgi.webp"
+linkedin = "https://www.linkedin.com/in/gantavyarohatgi"
+
+[[ccrs]]
+name = "Utsav Kasvala"
+role = "CCR"
+image = "teams/utsav_kasvala.webp"
+linkedin = "https://www.linkedin.com/in/utsav-kasvala-239786280"
+github = "https://github.com/utsav-kasvala"
+instagram = "https://www.instagram.com/utsav___kasvala"
+
+[[ccrs]]
+name = "Shubham Garg"
+role = "CCR"
+image = "teams/shubham_garg.webp"
+linkedin = "https://www.linkedin.com/in/shubham-garg-167983260/"
+github = "https://github.com/Shubham-garg1234"
+instagram = "https://www.instagram.com/real__shubh/"
+
+
+# Group 3: Design Team (3 Leads)
+[[design]]
+name = "Shikhar Gupta"
+role = "Design Team"
+image = "teams/shikhar_gupta.webp"
+linkedin = "https://www.linkedin.com/in/shikhargupta812"
+github = "https://github.com/shikhartheone"
+instagram = "https://www.instagram.com/shikhargupta_0812/"
+
+# Group 4: Marketing Team
+[[marketing]]
+name = "Sarthak Porwal"
+role = "Marketing Lead"
+image = "teams/sarthak_porwal.webp"
+linkedin = "https://www.linkedin.com/in/sarthak-porwal-8a9b40256/"
+github = "https://github.com/sarthakporwal"
+instagram = "https://www.instagram.com/sarthak.porwal/"
+
+[[marketing]]
+name = "Siddharth Chaubal"
+role = "Marketing Lead"
+image = "teams/siddharth_chaubal.webp"
+linkedin = "https://www.linkedin.com/in/siddharth-chaubal-473aaa257"
+github = "https://github.com/sidtriedcoding"
+instagram = "https://www.instagram.com/sidu_2401"
+
+[[marketing]]
+name = "Divyanshu Yadav"
+role = "Marketing Lead"
+image = "teams/divyanshu_yadav.webp"
+linkedin = "https://www.linkedin.com/in/divyanshu-yadav-506506274"
+instagram = "https://www.instagram.com/divyanshuyadav000"
+
+[[marketing]]
+name = "Ritik Chaudhry"
+role = "Marketing Lead"
+image = "teams/ritik_chaudhry.webp"
+linkedin = "https://www.linkedin.com/in/ritik-chaudhry"
+instagram = "https://www.instagram.com/ritik._.chaudhry"
+
+[[design]]
+name = "Prakhar"
+role = "Design Lead"
+image = "teams/prakhar.webp"
+
+[[design]]
+name = "Vaishnavi Tiwari"
+role = "Design Lead"
+image = "teams/vaishnavi_tiwari.webp"
+linkedin = "https://www.linkedin.com/in/vaishnavi704"
+instagram = "https://www.instagram.com/vaishnavitiwari_104"
+
