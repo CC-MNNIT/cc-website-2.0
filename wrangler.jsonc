@@ -1,5 +1,5 @@
 // Cloudflare Workers: serves the static site that `npm run build` writes to out/. There is no Worker script.
-// Deploys run on Cloudflare (Workers Builds, connected to this GitHub repo): see README.md.
+// Deploys run from GitHub Actions (.github/workflows/deploy.yml): see README.md.
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "cc-website",

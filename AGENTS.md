@@ -4,7 +4,7 @@ Read `README.md` first: setup, scripts and deploys are there.
 
 ## Git
 
-- Never commit or push to `main`. Every merge to `main` deploys to cc-club.in. Work on a branch: `git switch -c <type>/<short-name>` (`feat/`, `fix/`, `chore/`, `content/`).
+- Never commit or push to `main`. Every merge to `main` deploys to production. Work on a branch: `git switch -c <type>/<short-name>` (`feat/`, `fix/`, `chore/`, `content/`).
 - Open a pull request. CI (lint, typecheck, build) must pass before it is merged.
 - One logical change per commit. Message: a short imperative summary, e.g. `Add the events page`.
 - Never force-push to `main` or rewrite its history.
