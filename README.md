@@ -1,16 +1,18 @@
 # Computer Coding Club — Website 2.0
 
-A complete Next.js App Router migration and visual redesign of the Computer Coding Club, MNNIT Allahabad website. The experience takes visual cues from the vast, atmospheric landscapes and restrained editorial language of *Dune*: warm sand, oxidised copper, deep charcoal, cinematic typography and deliberate motion.
+Website of the Computer Coding Club, MNNIT Allahabad: a Next.js App Router migration and redesign of the original Zola site. The visual style takes cues from *Dune*: warm sand, oxidised copper, deep charcoal, cinematic typography and deliberate motion.
 
 ## Stack
 
-- Next.js 16 · React 19 · TypeScript
+- Next.js 16 (static export) · React 19 · TypeScript
 - Tailwind CSS 4 + custom design system
-- GSAP + ScrollTrigger + Lenis for scroll-led motion
-- Marked + TOML frontmatter parsing for the existing Zola content
-- Lucide React icons
+- GSAP + ScrollTrigger + Lenis for motion
+- Marked, TOML frontmatter, KaTeX and Mermaid for content
+- oxlint, Cloudflare Workers, GitHub Actions
 
 ## Getting started
+
+Requires Node.js 22 or later.
 
 ```bash
 npm ci
@@ -19,30 +21,64 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
-```bash
-npm run build
+| Command | What it does |
+|---|---|
+| `npm run dev` | Start the development server |
+| `npm run lint` | Lint with oxlint (warnings fail) |
+| `npm run typecheck` | Generate route types and run TypeScript |
+| `npm run build` | Build the static site into `out/` |
+| `npm run check` | Lint, typecheck and build. Run before opening a PR |
+| `npm run preview` | Build and serve locally with Wrangler |
+
+## Project structure
+
+| Path | Contents |
+|---|---|
+| `app/` | Routes and styles |
+| `components/` | UI components |
+| `lib/` | Content loading and Markdown rendering |
+| `content/` | Markdown pages, blog posts, events and roadmaps |
+| `data/` | `team.toml` and `projects.toml` |
+| `images/` | Site images. Add new ones here |
+
+`copy-images.mjs` copies `images/` to `public/images/` before `dev` and `build`. Don't edit `public/images/` by hand, and restart `npm run dev` after adding an image.
+
+## Pages
+
+- `/about`: club story and mission
+- `/events`: searchable event archive
+- `/roadmaps`: searchable learning paths
+- `/blog`: articles
+- `/projects`: community projects
+- `/team`: faculty, CCRs, design and marketing teams
+- `/contact`: email, social links and campus map
+
+## Writing content
+
+See [CONTRIBUTING.md](CONTRIBUTING.md), [CONTRIBUTING_BLOG.md](CONTRIBUTING_BLOG.md) and [BLOG_TEMPLATE.md](BLOG_TEMPLATE.md). Alert, badge, collapsible, Mermaid, math, pretty-link and image shortcodes are supported.
+
+Diagrams go between the Mermaid shortcode tags:
+
+```text
+{% <mermaid> %}
+graph TD
+    A["Start"] --> B["Next"]
+{% </mermaid> %}
 ```
-
-## Content migration
-
-The original Markdown content and TOML frontmatter are retained in `content/` and parsed at build time. Existing alert, badge, collapsible, Mermaid, math, pretty-link and inline-image shortcodes are supported. Original image assets are retained in `images/`. Team and project data remain in TOML (`data/team.toml`, `data/projects.toml`).
-
-- `/about` — club story and mission
-- `/events` — searchable event archive; individual event pages retain year-based URLs
-- `/roadmaps` — searchable learning paths and full roadmap pages
-- `/blog` — journal archive and article pages
-- `/projects` — community project showcase
-- `/team` — faculty, CCRs, design and marketing teams
-- `/contact` — email, social links and campus map
-
-## Notes
-
-The original Zola templates have been replaced by Next.js route components. Markdown content, frontmatter, team/project records and static image assets are migrated rather than rewritten. Some legacy Zola-only shortcodes or internal link conventions may need manual review where they occur in individual articles.
 
 ## Deploy
 
-`npm run build` writes a static site to `out/`, served by Cloudflare Workers (`wrangler.jsonc`). Run `npm run check` before opening a PR.
+The static site in `out/` is served by Cloudflare Workers (`wrangler.jsonc`).
 
-- `.github/workflows/ci.yml`: lint, typecheck and build on pull requests and `main`.
-- `.github/workflows/deploy.yml`: merge to `main` deploys production; pull requests from this repo get a preview.
-- Needs the repo secret `CLOUDFLARE_API_TOKEN`.
+| Workflow | What it does |
+|---|---|
+| `ci.yml` | Lint, typecheck and build on pull requests and `main` |
+| `deploy.yml` | Deploys `main` to production; uploads a preview for pull requests from this repo |
+| `blog-bot.yml` | Reviews blog pull requests |
+
+Repository secrets:
+
+- `CLOUDFLARE_API_TOKEN`: required by `deploy.yml`
+- `GEMINI_API_KEY`: used by `blog-bot.yml`
+
+Pull requests from forks don't get a preview deployment.
