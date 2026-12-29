@@ -1,0 +1,3 @@
+import type {Metadata} from 'next';import PageHero from '@/components/page-hero';import Markdown from '@/components/markdown';import {getSectionIndex} from '@/lib/content';
+export const metadata:Metadata={title:'About'};
+export default function About(){const p=getSectionIndex('about');return <><PageHero number="01" kicker="OUR STORY" title="A culture of" italic="curiosity" description="A collective of problem solvers, creators and curious minds at MNNIT Allahabad."/><section className="document-section section-pad"><div className="document-aside"><span className="eyebrow">SINCE 2010</span><span className="aside-rule"/><p>PASSION<br/>HARDWORK<br/>LIFE</p></div><div className="document-main"><Markdown content={p?.body||''}/></div></section></>}

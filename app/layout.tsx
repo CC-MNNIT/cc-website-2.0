@@ -1,15 +1,7 @@
-import type { Metadata } from "next";
-import "./globals.css";
-
-export const metadata: Metadata = {
-  title: "Computer Coding Club, MNNIT Allahabad",
-  description: "The Computer Coding Club of MNNIT Allahabad.",
-};
-
-export default function RootLayout({ children }: LayoutProps<"/">) {
-  return (
-    <html lang="en">
-      <body>{children}</body>
-    </html>
-  );
-}
+import type { Metadata } from 'next';
+import './globals.css';
+import Navigation from '@/components/navigation';
+import Footer from '@/components/footer';
+import MotionProvider from '@/components/motion-provider';
+export const metadata:Metadata={metadataBase:new URL('https://cc-club.in'),title:{default:'Computer Coding Club — MNNIT Allahabad',template:'%s — CC Club'},description:'A community of builders, problem solvers and curious minds at MNNIT Allahabad. Learn, build and grow together.',icons:{icon:'/favicon.ico'}};
+export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="en"><body id="top"><MotionProvider/><Navigation/><main>{children}</main><Footer/></body></html>}

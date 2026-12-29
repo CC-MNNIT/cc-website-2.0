@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 1100" fill="none">
+<defs>
+ <linearGradient id="sky" x1="900" y1="0" x2="900" y2="1100" gradientUnits="userSpaceOnUse"><stop stop-color="#24201b"/><stop offset=".48" stop-color="#5b3b28"/><stop offset="1" stop-color="#171511"/></linearGradient>
+ <radialGradient id="sun" cx="0" cy="0" r="1" gradientTransform="matrix(440 0 0 440 1330 300)" gradientUnits="userSpaceOnUse"><stop stop-color="#e8b878" stop-opacity=".72"/><stop offset=".25" stop-color="#c17b4a" stop-opacity=".24"/><stop offset="1" stop-color="#9a5733" stop-opacity="0"/></radialGradient>
+ <linearGradient id="dune1" x1="800" y1="500" x2="900" y2="1100" gradientUnits="userSpaceOnUse"><stop stop-color="#b7794d"/><stop offset="1" stop-color="#422b20"/></linearGradient>
+ <linearGradient id="dune2" x1="1000" y1="650" x2="900" y2="1100" gradientUnits="userSpaceOnUse"><stop stop-color="#d49a62"/><stop offset="1" stop-color="#68412b"/></linearGradient>
+ <linearGradient id="dune3" x1="600" y1="720" x2="900" y2="1100" gradientUnits="userSpaceOnUse"><stop stop-color="#8f5939"/><stop offset="1" stop-color="#241b16"/></linearGradient>
+ <filter id="blur"><feGaussianBlur stdDeviation="32"/></filter>
+</defs>
+<path fill="url(#sky)" d="M0 0h1800v1100H0z"/><circle cx="1330" cy="300" r="440" fill="url(#sun)"/>
+<circle cx="1330" cy="300" r="102" fill="#dba66d" opacity=".17" filter="url(#blur)"/>
+<g stroke="#e2bd8d" stroke-opacity=".18" stroke-width="1"><path d="M0 460c300-160 520-175 760-96 250 82 450 91 1040-100"/><path d="M0 490c320-150 520-160 760-82 250 80 470 85 1040-92"/><path d="M0 520c310-145 540-145 770-65 255 85 470 80 1030-80"/></g>
+<path fill="url(#dune1)" d="M0 690c270-160 520-270 780-220 270 52 440 240 1020 40v590H0V690Z"/>
+<path fill="url(#dune2)" d="M0 850c270-110 450-210 700-185 260 26 450 155 650 145 180-8 300-90 450-155v445H0V850Z"/>
+<path fill="url(#dune3)" d="M0 920c300-80 550-135 800-90 220 40 400 115 600 85 150-23 280-95 400-130v315H0V920Z"/>
+<path d="M0 850c260-115 455-215 700-190 260 26 450 155 650 145 180-8 300-90 450-155" stroke="#e2b27c" stroke-opacity=".42" stroke-width="2"/>
+<path d="M0 960c300-80 550-135 800-90 220 40 400 115 600 85 150-23 280-95 400-130" stroke="#e2b27c" stroke-opacity=".2" stroke-width="1.5"/>
+<g fill="#f3d2a4" opacity=".52"><circle cx="250" cy="270" r="1.5"/><circle cx="440" cy="180" r="1"/><circle cx="720" cy="330" r="1.4"/><circle cx="1000" cy="155" r="1"/><circle cx="1580" cy="490" r="1.3"/><circle cx="1170" cy="90" r="1"/><circle cx="350" cy="410" r="1"/></g>
+</svg>
