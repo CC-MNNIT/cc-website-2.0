@@ -13,6 +13,7 @@ export default function MotionProvider() {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     gsap.registerPlugin(ScrollTrigger);
+    gsap.config({ nullTargetWarn: false });
     const lenis = new Lenis({ duration: 1.05, smoothWheel: true, wheelMultiplier: 0.82 });
     const cleanups: Array<() => void> = [];
     lenis.on('scroll', ScrollTrigger.update);
