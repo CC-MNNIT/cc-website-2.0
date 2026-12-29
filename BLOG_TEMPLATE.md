@@ -94,7 +94,7 @@ echo "Always use the language identifier"
 - `collapse` - Collapsible sections (like this one!)
 - `pretty_link` - External resource cards (self-closing: `{{<pretty_link url="..." title="..." description="..." />}}`)
 - `mermaid` - Diagrams
-- `image` - Inline images from `public/images/`
+- `image` - Inline images from `images/`
 - `youtube` - Embedded videos
 
 {% </collapse> %}
@@ -143,7 +143,7 @@ const example = "Hidden until clicked";
 
 ## Images
 
-For images, place them in `public/images/blog/YYYY/your-post-slug/`:
+For images, place them in `images/blog/YYYY/your-post-slug/`:
 
 ```markdown
 ![Alt text description](/images/blog/2026/your-post-slug/image-name.png)

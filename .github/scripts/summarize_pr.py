@@ -65,12 +65,12 @@ def get_ai_analysis(combined_content):
 
 def get_folder_warning(file_path, current_year):
     """Checks if the blog post is in the correct year's folder."""
-    # Path is like: lib/content-source/blog/YYYY/filename.md
+    # Path is like: content/blog/YYYY/filename.md
     parts = file_path.split('/')
-    # Check the year folder inside lib/content-source/blog/
-    if len(parts) >= 4 and parts[0] == 'lib' and parts[1] == 'content-source' and parts[2] == 'blog':
+    # Check the year folder inside content/blog/
+    if len(parts) >= 3 and parts[0] == 'content' and parts[1] == 'blog':
         try:
-            blog_year = int(parts[3])
+            blog_year = int(parts[2])
             if blog_year != current_year:
                 return f"💡 **Note to Contributor:** You're adding this post to the `{blog_year}` folder. Ideally, new posts should be placed in the `{current_year}` folder."
         except ValueError:
@@ -91,15 +91,15 @@ def main():
         files = pr.get_files()
         
         # --- SCOPE CHECK ---
-        # We strictly allow changes ONLY in 'lib/content-source/blog/'.
+        # We strictly allow changes ONLY in 'content/blog/'.
         # Any change outside this directory triggers a "Scope Warning" and we skip analysis.
-        non_blog_files = [f.filename for f in files if not f.filename.startswith('lib/content-source/blog/')]
+        non_blog_files = [f.filename for f in files if not f.filename.startswith('content/blog/')]
 
         if non_blog_files:
-            print(f"Skipping AI analysis. Found changes outside 'lib/content-source/blog/': {non_blog_files}")
+            print(f"Skipping AI analysis. Found changes outside 'content/blog/': {non_blog_files}")
             msg = (
                 "## ⚠️ Scope Notice\n\n"
-                "This PR contains changes beyond the `lib/content-source/blog/` directory. "
+                "This PR contains changes beyond the `content/blog/` directory. "
                 "The AI Blog Review Bot focuses on content only.\n\n"
                 "**Code Reviewer, please pay attention to changes in the following files:**\n"
             )
@@ -109,7 +109,7 @@ def main():
             pr.create_issue_comment(msg)
             return
 
-        blog_files = [f for f in files if f.filename.startswith('lib/content-source/blog/') and f.filename.endswith('.md') and f.status != 'removed']
+        blog_files = [f for f in files if f.filename.startswith('content/blog/') and f.filename.endswith('.md') and f.status != 'removed']
 
         if not blog_files:
             print("No relevant blog markdown files found to analyze.")

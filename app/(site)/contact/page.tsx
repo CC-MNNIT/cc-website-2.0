@@ -1,3 +1,4 @@
+// oxlint-disable react/iframe-missing-sandbox -- trusted Google Maps embed, which needs scripts and same-origin
 import type {Metadata} from 'next';import {ArrowUpRight,Mail,MapPin,Instagram,Linkedin,Github,MessageCircle} from 'lucide-react';import PageHero from '@/components/page-hero';
 export const metadata:Metadata={title:'Contact'};
 const socials=[['LinkedIn','https://www.linkedin.com/company/computer-coding-club-mnnit/',Linkedin],['Instagram','https://www.instagram.com/cc.club.mnnit/',Instagram],['GitHub','https://github.com/CC-MNNIT',Github],['Discord','https://discord.gg/EDv6fM5yUm',MessageCircle]] as const;

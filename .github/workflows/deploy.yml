@@ -1,36 +1,65 @@
-name: Blog Review Bot
+# Deploys to Cloudflare Workers. Needs the repo secret CLOUDFLARE_API_TOKEN ("Edit Cloudflare Workers" token).
+# Push to main: production. Pull request: a preview at pr-<N>-cc-website.<account>.workers.dev, linked in a PR comment.
+name: Deploy
 
 on:
-  pull_request_target:
-    types: [opened, synchronize]
-    paths:
-      - 'lib/content-source/blog/**/*.md'
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: deploy-${{ github.event.pull_request.number || 'production' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
 
 jobs:
-  review:
+  production:
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
-    permissions:
-      pull-requests: write
-      contents: read       
-
+    timeout-minutes: 15
     steps:
-      - name: Checkout Trusted Script
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
-          persist-credentials: false
-
-      - name: Set up Python
-        uses: actions/setup-python@v5 
-        with:
-          python-version: '3.10'
-
-      - name: Install Dependencies
-        run: pip install PyGithub google-generativeai
-
-      - name: Run AI Summarizer
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npx wrangler deploy
         env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
-          PROD: ${{ vars.PROD || 'true' }}
-        run: python .github/scripts/summarize_pr.py
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+
+  preview:
+    # Fork PRs get no secrets, so they can't deploy.
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - id: upload
+        run: |
+          set -o pipefail # fail the step if wrangler fails, not just tee
+          npx wrangler versions upload --preview-alias "pr-$PR" --message "PR #$PR" | tee upload.log
+          url=$(grep -oE 'https://pr-[^ ]+\.workers\.dev' upload.log | head -1)
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+        env:
+          PR: ${{ github.event.pull_request.number }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      - if: steps.upload.outputs.url != ''
+        run: |
+          gh pr comment "$PR" --edit-last --create-if-none --body "Preview: $URL"
+        env:
+          PR: ${{ github.event.pull_request.number }}
+          URL: ${{ steps.upload.outputs.url }}
+          GH_TOKEN: ${{ github.token }}

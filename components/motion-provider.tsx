@@ -3,7 +3,7 @@
 import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import Lenis from 'lenis';
-import gsap from 'gsap';
+import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 export default function MotionProvider() {
@@ -102,6 +102,7 @@ export default function MotionProvider() {
       gsap.ticker.remove(tick);
       lenis.destroy();
     };
+    // oxlint-disable-next-line react/exhaustive-effect-dependencies -- re-run animations on each route
   }, [pathname]);
 
   return <div className="scroll-progress" aria-hidden="true" />;
