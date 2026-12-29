@@ -10,7 +10,12 @@ export default function Home() {
   const extra = config.extra || {};
   const events = extra.events_carousel || [];
   const features = extra.features_section?.features || [];
-  const showcase = extra.showcase_section?.tabs || [];
+  const showcase = (extra.showcase_section?.tabs || []).map((tab: any) => ({
+    name: tab.name,
+    title: tab.title,
+    description: tab.description,
+    image: tab.image,
+  }));
   const testimonials = extra.social_proof_section?.testimonials || [];
   const cta = extra.final_cta_section || {};
   const projects = getProjects().slice(0, 3);
