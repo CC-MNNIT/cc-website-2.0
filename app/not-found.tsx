@@ -1,0 +1,1 @@
+import Link from 'next/link';export default function NotFound(){return <section className="not-found"><span className="eyebrow">404 / OFF THE MAP</span><h1>Lost in the<br/><em>desert?</em></h1><p>This page doesn’t exist — yet. The path back is right here.</p><Link className="button button-primary" href="/">Return to base ↗</Link></section>}

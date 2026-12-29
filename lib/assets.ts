@@ -1,0 +1,1 @@
+export function imagePath(value?:string):string { if(!value) return '/images/hero-background.webp'; if(value.startsWith('http://')||value.startsWith('https://')) return value; return value.startsWith('/')?value:`/images/${value}`; }

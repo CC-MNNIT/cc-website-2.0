@@ -42,3 +42,6 @@ next-env.d.ts
 
 # cloudflare
 /.wrangler/
+
+# copied from images/ by copy-images.mjs
+/public/images/

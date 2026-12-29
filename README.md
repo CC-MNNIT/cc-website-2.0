@@ -1,91 +1,84 @@
-# cc-website-2.0
+# Computer Coding Club — Website 2.0
 
-The next website of the Computer Coding Club, MNNIT Allahabad. The project is set up (Next.js, Tailwind, oxlint, CI, Cloudflare);
-the design and pages are still to be built. Rules for contributors and AI agents: `AGENTS.md`.
-
-## Setup
-
-Needs Node.js 22 or later.
-
-```sh
-npm ci
-npm run dev        # http://localhost:3000
-```
-
-| Script | What it does |
-|---|---|
-| `npm run dev` | Local dev server with hot reload |
-| `npm run build` | Builds the static site into `out/` |
-| `npm run preview` | Builds, then serves `out/` the way Cloudflare will (`wrangler dev`) |
-| `npm run lint` | oxlint; warnings count as errors |
-| `npm run typecheck` | TypeScript, including Next.js route types |
-| `npm run check` | lint + typecheck + build: run before opening a PR |
+Website of the Computer Coding Club, MNNIT Allahabad: a Next.js App Router migration and redesign of the original Zola site. The visual style takes cues from *Dune*: warm sand, oxidised copper, deep charcoal, cinematic typography and deliberate motion.
 
 ## Stack
 
-- **Next.js 16** (App Router) with `output: "export"`: `next build` writes plain HTML, CSS and JS to `out/`. There is no server.
-- **Tailwind CSS v4**, imported in `app/globals.css`.
-- **oxlint** instead of ESLint (`.oxlintrc.json`).
-- **Cloudflare Workers static assets** hosts `out/` (`wrangler.jsonc`). Free, no Worker script.
+- Next.js 16 (static export) · React 19 · TypeScript
+- Tailwind CSS 4 + custom design system
+- GSAP + ScrollTrigger + Lenis for motion
+- Marked, TOML frontmatter, KaTeX and Mermaid for content
+- oxlint, Cloudflare Workers, GitHub Actions
 
-## CI/CD
+## Getting started
 
-- **CI** (`.github/workflows/ci.yml`): every pull request and every push to `main` runs lint, typecheck and build.
-- **Deploys** (`.github/workflows/deploy.yml`): a merge to `main` deploys to production
-  (`cc-website.<account>.workers.dev` until cc-club.in moves). Every pull request from a branch in this repo gets a preview at
-  `pr-<number>-cc-website.<account>.workers.dev`, linked in a comment. Pull requests from forks get no preview (GitHub gives
-  them no secrets).
-- Deploys use the repo secret `CLOUDFLARE_API_TOKEN`: a Cloudflare API token from the "Edit Cloudflare Workers" template,
-  limited to the club's account. If deploys fail with an auth error, the token has expired or was revoked: make a new one and
-  run `gh secret set CLOUDFLARE_API_TOKEN -R CC-MNNIT/cc-website-2.0`.
+Requires Node.js 22 or later.
 
-Recommended on GitHub (Settings → Rules): protect `main` so changes go through a pull request and the `check` job must pass.
+```bash
+npm ci
+npm run dev
+```
 
-### Moving cc-club.in
+Open [http://localhost:3000](http://localhost:3000).
 
-DNS for cc-club.in is at BigRock and points at GitHub Pages. When this site is ready to replace the old one:
+| Command | What it does |
+|---|---|
+| `npm run dev` | Start the development server |
+| `npm run lint` | Lint with oxlint (warnings fail) |
+| `npm run typecheck` | Generate route types and run TypeScript |
+| `npm run build` | Build the static site into `out/` |
+| `npm run check` | Lint, typecheck and build. Run before opening a PR |
+| `npm run preview` | Build and serve locally with Wrangler |
 
-1. Add cc-club.in to Cloudflare and copy **every** DNS record first, including `woc.cc-club.in` (Winter of Code on Azure)
-   and any mail records.
-2. Change the nameservers at BigRock to the ones Cloudflare gives.
-3. In the Worker's settings, add the custom domains `cc-club.in` and `www.cc-club.in`.
+## Project structure
 
-## Content
+| Path | Contents |
+|---|---|
+| `app/` | Routes and styles |
+| `components/` | UI components |
+| `lib/` | Content loading and Markdown rendering |
+| `content/` | Markdown pages, blog posts, events and roadmaps |
+| `data/` | `team.toml` and `projects.toml` |
+| `images/` | Site images. Add new ones here |
 
-This repo holds the **content of the current site** (cc-club.in, repo `CC-MNNIT/cc-website`), copied as it is from commit
-`9ed9ee7` (28 Dec 2026). Nothing else was taken from the old site: no templates, styles, scripts or settings.
+`copy-images.mjs` copies `images/` to `public/images/` before `dev` and `build`. Don't edit `public/images/` by hand, and restart `npm run dev` after adding an image.
 
-## What is here
+## Pages
 
-| Folder | What | Count |
-|---|---|---|
-| `content/blog/` | Blog posts | 14 posts |
-| `content/events/` | Events of 2025 and 2026, and the ongoing programs | 16 pages |
-| `content/roadmaps/` | Learning roadmaps | 18 |
-| `content/about/`, `content/contact/`, `content/team/`, `content/projects/` | Single pages | |
-| `content/_index.md` | Home page text: hero, events carousel and more (see below) | |
-| `data/team.toml`, `data/projects.toml` | The team and the projects | |
-| `images/` | Every picture the content uses, already resized to at most 1920 px (WebP) | 203 files, 21 MB |
+- `/about`: club story and mission
+- `/events`: searchable event archive
+- `/roadmaps`: searchable learning paths
+- `/blog`: articles
+- `/projects`: community projects
+- `/team`: faculty, CCRs, design and marketing teams
+- `/contact`: email, social links and campus map
 
-`_index.md` files hold the text and settings of a section (for example the intro of the blog list).
+## Writing content
 
-## Things to know before using it
+See [CONTRIBUTING.md](CONTRIBUTING.md), [CONTRIBUTING_BLOG.md](CONTRIBUTING_BLOG.md) and [BLOG_TEMPLATE.md](BLOG_TEMPLATE.md). Alert, badge, collapsible, Mermaid, math, pretty-link and image shortcodes are supported.
 
-The files are still written for Zola, the old site's generator. Whoever builds the new site will need to handle these:
+Diagrams go between the Mermaid shortcode tags:
 
-- **Front matter is TOML** between `+++` lines, with extra fields under `[extra]` and tags and categories under `[taxonomies]`.
-  Most tools expect YAML between `---` lines, so it may be converted.
-- **Zola shortcodes** appear inside the Markdown, for example `{{<pretty_link ... />}}` and `{% <alert_info> %} ... {% </alert_info> %}`.
-  Used most: `pretty_link` (279 times), `mermaid` diagrams (127), alerts (`alert_info`, `alert_warning`, `alert_success`,
-  `alert_error`), `collapse` (43), badges (`badge_*`), `math` (2) and `image` (1). Most of them are in the roadmaps.
-- **Image paths** in the content start with `/images/...`, so they expect `images/` to be served from the site's root.
-- **Blog URLs drop the date** from the file name: `content/blog/2026/2026-02-05-openprinting.md` is `cc-club.in/blog/2026/openprinting/`.
-  Pages, events and roadmaps are linked from many places, so keeping the same URLs on the new site keeps those links and search results working.
-- **The home page file has unused sections.** `content/_index.md` also holds features, "By the Numbers" stats, a showcase and
-  testimonials that the live site never shows. Their pictures don't exist, and the testimonials are placeholders, not real people.
-- **Phone numbers** on the contact page are the club's public contact numbers, already on cc-club.in.
+```text
+{% <mermaid> %}
+graph TD
+    A["Start"] --> B["Next"]
+{% </mermaid> %}
+```
 
-## Keeping it up to date
+## Deploy
 
-The old repo is still active. Anything added there after commit `9ed9ee7` (new posts, events, roadmaps) must be copied here too,
-until the new site replaces the old one.
+The static site in `out/` is served by Cloudflare Workers (`wrangler.jsonc`).
+
+| Workflow | What it does |
+|---|---|
+| `ci.yml` | Lint, typecheck and build on pull requests and `main` |
+| `deploy.yml` | Deploys `main` to production; uploads a preview for pull requests from this repo |
+| `blog-bot.yml` | Reviews blog pull requests |
+
+Repository secrets:
+
+- `CLOUDFLARE_API_TOKEN`: required by `deploy.yml`
+- `GEMINI_API_KEY`: used by `blog-bot.yml`
+
+Pull requests from forks don't get a preview deployment.

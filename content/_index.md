@@ -176,27 +176,8 @@ button = { text = "Get Started", url = "/about" }
 image = "cta-background.webp"
 +++
 
-<!-- 
-    LANDING PAGE - Goyo Theme
-    
-    This homepage uses Goyo's landing.html template with the following sections:
-    
-    1. Hero Section - Main banner with background image and CTA buttons
-    2. Features Section - 6 key features in a grid layout
-    3. Trust Section - Stats/numbers showing club impact
-    4. Showcase Section - Tabbed content highlighting different aspects
-    5. Social Proof Section - Testimonials from members and alumni
-    6. Final CTA Section - Call-to-action before footer
-    
-    All sections are configured in the frontmatter above using [extra.*] sections.
-    The Goyo theme automatically renders these with beautiful styling.
-    
-    CUSTOMIZATION:
-    - Update testimonial avatars: Add images to static/images/testimonials/
-    - Update showcase images: Add images to static/images/showcase/
-    - Update stats logos: Create SVGs in static/images/stats/ or use text
-    - Modify button links: Change URLs in cta_buttons array
-    - Adjust content: Edit titles, descriptions, and quotes above
-    
-    No markdown content needed below - the template handles everything!
+<!--
+  Homepage content configuration migrated from the previous site.
+  The Next.js homepage reads the extra.* sections from this TOML frontmatter.
+  Keep image references relative to public/images/.
 -->

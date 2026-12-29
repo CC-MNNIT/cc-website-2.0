@@ -22,7 +22,7 @@ A big chunk of the hiring at Salesforce at entry level happens through PPO conve
 
 1. {% <badge_primary > %}On-campus{% </badge_primary> %} Salesforce visits MNNIT Allahabad for summer internship. The process involves an online round (OA) followed by 2 rounds of interview for each shortlisted candidate.
 
-2. {% <badge_secondary > %}Off-campus{% </badge_secondary> %} Salesforce often organizes a hackathon (usually called Tech Accelerator). To be aware of when these happen you can check out the [FutureForce Page]("https://www.salesforce.com/company/careers/university/") or follow [FutureForce on Instagram](https://www.instagram.com/salesforcefutureforce/).
+2. {% <badge_secondary > %}Off-campus{% </badge_secondary> %} Salesforce often organizes a hackathon (usually called Tech Accelerator). To be aware of when these happen you can check out the [FutureForce Page](https://www.salesforce.com/company/careers/university/) or follow [FutureForce on Instagram](https://www.instagram.com/salesforcefutureforce/).
 
    > Usually the process involves a resume based shortlisting for the hackathon after which the shortlisted candidates are invited to Salesforce Hyderabad Office for a hackathon. Interviews are conducted post hackathon and internships are awarded. If you get shortlisted for hackathon, there is a decent chance of qualifying for internships through this route.
 
