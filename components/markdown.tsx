@@ -7,6 +7,7 @@ export default function Markdown({content}:{content:string}){
  useEffect(()=>{
   let alive=true;
   const root=ref.current;if(!root)return;
+  root.querySelectorAll('script[type="text/deferred"]').forEach(inert=>{const live=document.createElement('script');live.textContent=inert.textContent;inert.replaceWith(live);});
   const mathNodes=root.querySelectorAll<HTMLElement>('.math-inline');
   if(mathNodes.length){import('katex').then(({default:katex})=>{if(!alive)return;mathNodes.forEach(node=>{try{katex.render(node.textContent||'',node,{throwOnError:false,strict:'ignore'});}catch{}});});}
   const diagrams=root.querySelectorAll<HTMLElement>('.mermaid');

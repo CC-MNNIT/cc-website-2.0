@@ -10,7 +10,7 @@ function parseFile(file:string, section:string):Page {
   const front=match ? TOML.parse(match[1]) as Record<string,any> : {};
   const rel=path.relative(path.join(ROOT,section),file).replace(/\\/g,'/').replace(/\.md$/,'');
   const parsedDate=front.date instanceof Date ? front.date.toISOString().slice(0,10) : front.date ? String(front.date) : undefined;
-  return {slug:rel,file,title:front.title || path.basename(file,'.md'),description:front.description,date:parsedDate,extra:front.extra || {},taxonomies:front.taxonomies||{},body:match?.[2] || raw,raw,section,year:rel.includes('/')?rel.split('/')[0]:undefined};
+  return {slug:rel,file,title:front.title || path.basename(file,'.md'),description:front.description,date:parsedDate,extra:front.extra || {},taxonomies:front.taxonomies||{},body:match?.[2] || raw,raw,section,year:/^\d{4}\//.test(rel)?rel.slice(0,4):undefined};
 }
 function walk(dir:string):string[] { if(!fs.existsSync(dir)) return []; return fs.readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(path.join(dir,e.name)):(e.name.endsWith('.md')&&!e.name.startsWith('_')?[path.join(dir,e.name)]:[])); }
 export function getPages(section:string):Page[] { return walk(path.join(ROOT,section)).map(f=>parseFile(f,section)).sort((a,b)=>(b.date||'').localeCompare(a.date||'')); }

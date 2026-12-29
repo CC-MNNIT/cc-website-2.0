@@ -13,5 +13,6 @@ export function renderMarkdown(md:string):string {
   normalized=normalized.replace(/\{%\s*<math\s*>\s*%\}/g,'<span class=\"math-inline\">').replace(/\{%\s*<\/math\s*>\s*%\}/g,'</span>');
   normalized=normalized.replace(/\{\{<\s*pretty_link\s+([^>]+?)\s*\/?>\}\}/g,(_m,attrs)=>{const attr=(name:string)=>attrs.match(new RegExp(`${name}="([^"]*)"`))?.[1]||'';const url=attr('url'),title=attr('title')||url,description=attr('description');return `<a class="pretty-link-card" href="${url}" target="_blank" rel="noopener noreferrer"><span class="pretty-link-title">${title}</span>${description?`<span class="pretty-link-description">${description}</span>`:''}<span class="pretty-link-open">OPEN RESOURCE ↗</span></a>`;});
   normalized=normalized.replace(/\{\{<\s*image\s+([^>]+?)\s*\/?>\}\}/g,(_m,attrs)=>{const attr=(name:string)=>attrs.match(new RegExp(`${name}="([^"]*)"`))?.[1]||'';const src=attr('src'),alt=attr('alt'),cls=attr('class');return `<img src="${src}" alt="${alt}" class="${cls}" loading="lazy">`;});
-  return marked.parse(normalized,{async:false, gfm:true}) as string;
+  // Scripts stay inert in the HTML and are started once by <Markdown/>.
+  return (marked.parse(normalized,{async:false, gfm:true}) as string).replace(/<script>/g,'<script type="text/deferred">');
 }

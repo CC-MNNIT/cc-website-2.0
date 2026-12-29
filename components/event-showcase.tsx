@@ -1,6 +1,6 @@
 'use client';
 import Image from 'next/image';
-import {useState} from 'react';
+import {useEffect,useState} from 'react';
 import {CalendarDays,MapPin,Users,Trophy,ExternalLink,ChevronLeft,ChevronRight,X,Code2,Play} from 'lucide-react';
 import {imagePath} from '@/lib/assets';
 export default function EventShowcase({extra,title}:{extra:Record<string,any>;title:string}){
@@ -8,6 +8,13 @@ export default function EventShowcase({extra,title}:{extra:Record<string,any>;ti
  const winners:any[]=extra.winners||[];const projects:any[]=extra.projects||[];
  const groups=Object.entries(winners.reduce((acc:Record<string,any[]>,w:any)=>{const key=w.category||'Winners';(acc[key]??=[]).push(w);return acc;},{}));
  const move=(step:number)=>setSelected(i=>i===null?null:(i+step+images.length)%images.length);
+ useEffect(()=>{
+  if(selected===null)return;
+  const step=(by:number)=>setSelected(i=>i===null?null:(i+by+images.length)%images.length);
+  const onKey=(e:KeyboardEvent)=>{if(e.key==='Escape')setSelected(null);if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1);};
+  window.addEventListener('keydown',onKey);
+  return ()=>window.removeEventListener('keydown',onKey);
+ },[selected,images.length]);
  return <>
   <section className="event-meta-band"><div className="event-meta-items"><div><CalendarDays/><span><small>WHEN</small>{extra.date_label||'See event details'}</span></div>{extra.location&&<div><MapPin/><span><small>WHERE</small>{extra.location}</span></div>}{extra.participants&&<div><Users/><span><small>COMMUNITY</small>{extra.participants} participants</span></div>}{extra.prize_pool&&<div><Trophy/><span><small>PRIZE POOL</small>{extra.prize_pool}</span></div>}</div><div className="event-badges">{extra.event_type&&<span>{String(extra.event_type).replaceAll('-',' ')}</span>}{extra.status&&<span>{extra.status}</span>}{extra.badge&&<span>{extra.badge}</span>}</div><div className="event-actions">{extra.external_link&&extra.external_link!=='#'&&<a href={extra.external_link} target="_blank" rel="noreferrer">Official event site <ExternalLink size={14}/></a>}{extra.register_link&&<a href={extra.register_link} target="_blank" rel="noreferrer">Register now <ExternalLink size={14}/></a>}</div></section>
   {images.length>0&&<section className="event-extra-section"><div className="event-extra-heading"><span className="eyebrow">01 / MOMENTS FROM THE FIELD</span><h2>Event <em>gallery.</em></h2></div><div className="event-gallery-grid">{images.map((src,i)=><button className="event-gallery-tile" key={src} onClick={()=>setSelected(i)} aria-label={`Open ${title} gallery image ${i+1}`}><Image src={imagePath(src)} alt={`${title} gallery ${i+1}`} fill sizes="(max-width:700px) 50vw, 25vw"/><span>0{i+1}</span></button>)}</div></section>}
